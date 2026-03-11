@@ -1,0 +1,20 @@
+.spotify {
+    background: var(--black);
+    padding: 6rem 3rem;
+}
+
+.inner {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.iframe {
+    display: block;
+    border-radius: 12px;
+    margin-top: 2rem;
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .spotify { padding: 4rem 1.5rem; }
+}

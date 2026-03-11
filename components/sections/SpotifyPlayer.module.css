@@ -1,0 +1,2 @@
+.section { background: var(--black); }
+.player { max-width: 800px; margin: 0 auto; border: 1px solid var(--border); }

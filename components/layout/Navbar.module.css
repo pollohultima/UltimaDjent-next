@@ -1,0 +1,84 @@
+/* CSS Modules scope styles to this component automatically —
+   no more worrying about class name collisions across components */
+
+.nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(5,5,7,0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 3rem; max-width: 1400px; margin: 0 auto;
+}
+
+.logo {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 900;
+  letter-spacing: 0.3em; color: var(--white); text-decoration: none; position: relative;
+}
+.logo::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 100%; height: 1px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan);
+}
+
+.links {
+  display: flex; gap: 3rem; list-style: none; margin: 0; padding: 0;
+}
+.links a {
+  font-family: var(--font-display); font-size: 0.65rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--grey); text-decoration: none; transition: color 0.2s;
+  position: relative; padding-bottom: 4px;
+}
+.links a::before {
+  content: '//'; margin-right: 0.4em; color: var(--cyan); opacity: 0; transition: opacity 0.2s;
+}
+.links a:hover, .links .active { color: var(--white); }
+.links a:hover::before, .links .active::before { opacity: 1; }
+
+.cta {
+  font-family: var(--font-display); font-size: 0.6rem; letter-spacing: 0.2em;
+  text-transform: uppercase; background: transparent;
+  border: 1px solid var(--cyan); color: var(--cyan);
+  padding: 0.55rem 1.4rem; cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, color 0.2s; text-decoration: none;
+}
+.cta:hover { background: var(--cyan); color: var(--black); box-shadow: 0 0 20px var(--cyan-glow); }
+
+.hamburger {
+  display: none; flex-direction: column; justify-content: space-between;
+  width: 24px; height: 18px; background: none; border: none; cursor: pointer; padding: 0;
+}
+.hamburger span {
+  display: block; width: 100%; height: 2px; background: var(--white);
+  border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.drawer {
+  display: none; overflow: hidden; max-height: 0;
+  transition: max-height 0.35s ease;
+  background: rgba(5,5,7,0.98); border-bottom: 1px solid var(--border);
+}
+.drawerOpen { max-height: 400px; }
+.drawer ul { list-style: none; padding: 0.5rem 0 1.5rem; }
+.drawer ul li a {
+  display: block; padding: 0.85rem 2rem; color: var(--grey); text-decoration: none;
+  font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.1em;
+  text-transform: uppercase; transition: color 0.2s, background 0.2s;
+}
+.drawer ul li a:hover { color: var(--cyan); background: rgba(0,240,255,0.04); }
+
+.backdrop { position: fixed; inset: 0; z-index: -1; background: rgba(0,0,0,0.5); }
+
+@media (max-width: 768px) {
+  .inner { padding: 1rem 1.5rem; }
+  .hamburger { display: flex; }
+  .links, .cta { display: none; }
+  .drawer { display: block; }
+}

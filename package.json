@@ -1,0 +1,27 @@
+{
+  "name": "ultima-djent",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@sanity/client": "^7.0.0",
+    "@sanity/image-url": "^1.0.2",
+    "@stripe/stripe-js": "^3.4.1",
+    "next": "^15.0.0",
+    "next-sanity": "^11.0.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "sanity": "^4.0.0",
+    "stripe": "^15.7.0",
+    "styled-components": "^6.3.11"
+  },
+  "devDependencies": {
+    "eslint": "^8",
+    "eslint-config-next": "^15.0.0"
+  }
+}
