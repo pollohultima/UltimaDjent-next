@@ -36,7 +36,7 @@ export default function Footer() {
       </div>
       <div className={styles.bottom}>
         <p>© 2026 ULTIMA CORP. ALL RIGHTS RESERVED.</p>
-        <p className={styles.tag}>JUST DJENTIT</p>
+        <p className={styles.tag}>JUST DJENT IT</p>
       </div>
     </footer>
   );

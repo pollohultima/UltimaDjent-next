@@ -33,7 +33,13 @@ export default function Nav() {
   return (
     <nav className={styles.nav}>
       <div className={styles.inner}>
-        <a className={styles.logo} href="/">ULTIMA</a>
+          {/*<a className={styles.logo} href="/">*/}
+          {/*    <img*/}
+          {/*        src="/images/UltimaWhite.png"*/}
+          {/*        alt="Ultima"*/}
+          {/*        className={styles.logoImg}*/}
+          {/*    />*/}
+          {/*</a>*/}
 
         <ul className={styles.links}>
           {links.map((l) => (
