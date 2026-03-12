@@ -1,62 +1,61 @@
 import Image from 'next/image';
 import styles from './Hero.module.css';
 
-// This is a Server Component (no 'use client') — renders on server, zero JS sent
-// Think of it like a pure Blazor component with no @code interactivity
 export default function Hero() {
   const songs = ['Monsoon','Snakes And Promises','Annihilation','Blood Sign Prospects','Space Spectre','Defendant'];
 
-  return (
-    <section id="hero" className={styles.hero}>
-      <div className={styles.grid} />
-      <div className={styles.glow} />
+    return (
+        <section id="hero" className={styles.hero}>
 
-      <div className={styles.content}>
-        <div className={styles.label}>Djent · Prog Metal · Italy</div>
-        <h1 className={styles.title}>
-          <span className={styles.glitch}>ULTIMA</span><br />
-        </h1>
-        <p className={styles.sub}>
-          Heavy riffs meet videogame aesthetics. Djenty grooves,
-          massive breakdowns, and synth chaos from Northern Italy.
-        </p>
-        <div className={styles.actions}>
-          <a href="#shop"  className="btn-primary">Get Merch</a>
-          <a href="#about" className="btn-outline">Our Story</a>
-        </div>
-      </div>
+            {/* Background image */}
+            <div className={styles.bgWrap}>
+                <img
+                    src="/images/FullMeme.jpg"
+                    alt="Ultima Band"
+                    className={styles.bg}
+                />
+                <div className={styles.overlay} />
+                <div className={styles.vignette} />
+            </div>
 
-      <div className={styles.imageWrap}>
-        <div className={styles.brackets}>
-          <span className={`${styles.bracket} ${styles.tl}`} />
-          <span className={`${styles.bracket} ${styles.tr}`} />
-          <span className={`${styles.bracket} ${styles.bl}`} />
-          <span className={`${styles.bracket} ${styles.br}`} />
-        </div>
-        {/* Next.js Image component — auto-optimises, lazy loads, correct sizing */}
-        <Image
-          src="/images/FullBand.jpg"
-          alt="Ultima Band"
-          fill
-          className={styles.img}
-          style={{ objectFit: 'cover', objectPosition: 'center 30%' }}
-          priority
-        />
-        <div className={styles.overlay} />
-      </div>
+            {/* Grid lines on top */}
+            <div className={styles.grid} />
 
-      <div className={styles.ticker}>
-        <div className={styles.tickerTrack}>
-          {[...Array(2)].map((_, i) =>
-            songs.map((s) => (
-              <span key={`${i}-${s}`}>
+            {/* Content */}
+            <div className={styles.content}>
+                <div className={styles.label}>Djent · Prog Metalcore · Italy</div>
+                <h1 className={styles.title}>
+                    <img
+                        src="/images/UltimaWhite.png"
+                        alt="Ultima"
+                        className={`${styles.logoGlitch}`}
+                    />
+                    <br />
+                </h1>
+                <p className={styles.sub}>
+                    Heavy riffs meet videogame aesthetics. Djenty grooves,
+                    massive breakdowns, and synth chaos from Northern Italy.
+                </p>
+                <div className={styles.actions}>
+                    <a href="#shop"  className="btn-primary">Get Merch</a>
+                    <a href="#about" className="btn-outline">Our Story</a>
+                </div>
+            </div>
+
+            {/* Song ticker at bottom */}
+            <div className={styles.ticker}>
+                <div className={styles.tickerTrack}>
+                    {[...Array(2)].map((_, i) =>
+                            songs.map((s) => (
+                                <span key={`${i}-${s}`}>
                 <span className={styles.tickerItem}>{s}</span>
                 <span className={styles.tickerSep}>✦</span>
               </span>
-            ))
-          )}
-        </div>
-      </div>
-    </section>
-  );
+                            ))
+                    )}
+                </div>
+            </div>
+
+        </section>
+    );
 }
