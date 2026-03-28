@@ -1,18 +1,35 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { urlFor } from '../lib/sanity.client';
 import styles from './Shop.module.css';
 import ProductModal from './ProductModal';
 
+const CART_KEY = 'ultima-cart';
+
+function loadCart() {
+    if (typeof window === 'undefined') return [];
+    try {
+        const stored = localStorage.getItem(CART_KEY);
+        return stored ? JSON.parse(stored) : [];
+    } catch {
+        return [];
+    }
+}
+
 export default function Shop({ products }) {
-    const [cart,         setCart]         = useState([]);
-    const [loading,      setLoading]      = useState(false);
-    const [activeProduct, setActiveProduct] = useState(null); // ← which product is open
+    const [cart,          setCart]          = useState(loadCart);
+    const [loading,       setLoading]      = useState(false);
+    const [error,         setError]        = useState(null);
+    const [activeProduct, setActiveProduct] = useState(null);
+
+    // Persist cart to localStorage on every change
+    useEffect(() => {
+        try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+    }, [cart]);
 
     function addToCart(product) {
         setCart((prev) => {
-            // Use _id + selectedSize as unique key — same product, different size = different cart entry
             const key = `${product._id}-${product.selectedSize || 'none'}`;
             const existing = prev.find((i) => i.key === key);
             if (existing) {
@@ -32,6 +49,7 @@ export default function Shop({ products }) {
     async function handleCheckout() {
         if (cart.length === 0) return;
         setLoading(true);
+        setError(null);
         try {
             const res = await fetch('/api/checkout', {
                 method: 'POST',
@@ -45,11 +63,23 @@ export default function Shop({ products }) {
                     })),
                 }),
             });
-            const { url, error } = await res.json();
-            if (url) window.location.href = url;
-            else { console.error(error); setLoading(false); }
-        } catch (err) {
-            console.error(err);
+            const data = await res.json();
+
+            if (!res.ok) {
+                setError(data.error || 'Something went wrong. Please try again.');
+                setLoading(false);
+                return;
+            }
+
+            // Validate redirect URL — must be a Stripe checkout URL
+            if (data.url && data.url.startsWith('https://checkout.stripe.com/')) {
+                window.location.href = data.url;
+            } else {
+                setError('Invalid checkout response. Please try again.');
+                setLoading(false);
+            }
+        } catch {
+            setError('Network error. Please check your connection and try again.');
             setLoading(false);
         }
     }
@@ -67,12 +97,12 @@ export default function Shop({ products }) {
                         key={product._id}
                         className={`${styles.card} reveal`}
                         style={{ transitionDelay: `${i * 0.1}s` }}
-                        onClick={() => setActiveProduct(product)} // ← open modal on click
+                        onClick={() => setActiveProduct(product)}
                     >
                         {product.tag && (
                             <span className={`${styles.tag} ${product.tag === 'New' ? styles.tagNew : styles.tagSold}`}>
-                {product.tag}
-              </span>
+                                {product.tag}
+                            </span>
                         )}
                         <div className={styles.imgWrap}>
                             {product.image ? (
@@ -91,8 +121,8 @@ export default function Shop({ products }) {
                             <div className={styles.name}>{product.title}</div>
                             <div className={styles.desc}>{product.description}</div>
                             <div className={styles.footer}>
-                                <span className={styles.price}>€ {product.price}</span>
-                                <span className={styles.viewHint}>Click to view →</span>
+                                <span className={styles.price}>&euro; {product.price}</span>
+                                <span className={styles.viewHint}>Click to view &rarr;</span>
                             </div>
                         </div>
                     </div>
@@ -101,7 +131,7 @@ export default function Shop({ products }) {
 
             {/* Cart */}
             {cart.length > 0 && (
-                <div className={styles.cart}>
+                <div className={styles.cart} role="region" aria-label="Shopping cart">
                     <div className={styles.cartInner}>
                         <div className={styles.cartTitle}>
                             Cart <span className={styles.cartCount}>{totalItems}</span>
@@ -109,18 +139,29 @@ export default function Shop({ products }) {
                         <div className={styles.cartItems}>
                             {cart.map((item) => (
                                 <div key={item.key} className={styles.cartItem}>
-                  <span>
-                    {item.product.title}
-                      {item.product.selectedSize && <em> · {item.product.selectedSize}</em>}
-                      {' '}× {item.quantity}
-                  </span>
-                                    <span className={styles.cartItemPrice}>€ {(item.product.price * item.quantity).toFixed(2)}</span>
-                                    <button className={styles.cartRemove} onClick={() => removeFromCart(item.key)}>✕</button>
+                                    <span>
+                                        {item.product.title}
+                                        {item.product.selectedSize && <em> &middot; {item.product.selectedSize}</em>}
+                                        {' '}&times; {item.quantity}
+                                    </span>
+                                    <span className={styles.cartItemPrice}>&euro; {(item.product.price * item.quantity).toFixed(2)}</span>
+                                    <button
+                                        className={styles.cartRemove}
+                                        onClick={() => removeFromCart(item.key)}
+                                        aria-label={`Remove ${item.product.title} from cart`}
+                                    >
+                                        &#10005;
+                                    </button>
                                 </div>
                             ))}
                         </div>
+
+                        {error && (
+                            <div className={styles.cartError} role="alert">{error}</div>
+                        )}
+
                         <div className={styles.cartFooter}>
-                            <span className={styles.cartTotal}>Total: € {totalPrice.toFixed(2)}</span>
+                            <span className={styles.cartTotal}>Total: &euro; {totalPrice.toFixed(2)}</span>
                             <button className="btn-primary" onClick={handleCheckout} disabled={loading}>
                                 {loading ? 'Redirecting...' : 'Checkout'}
                             </button>

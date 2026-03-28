@@ -1,5 +1,4 @@
-'use client'; // This component uses useState — must be a Client Component
-// In Blazor terms: @code { private bool isOpen; } → useState(false)
+'use client';
 
 import { useState, useEffect } from 'react';
 import styles from './Nav.module.css';
@@ -15,7 +14,6 @@ export default function Nav() {
   const [isOpen,   setIsOpen]   = useState(false);
   const [active,   setActive]   = useState('hero');
 
-  // Track active section on scroll — same IntersectionObserver logic as before
   useEffect(() => {
     const sections  = document.querySelectorAll('section[id]');
     const observer  = new IntersectionObserver(
@@ -27,20 +25,12 @@ export default function Nav() {
       { threshold: 0.4 }
     );
     sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect(); // cleanup — like IDisposable in C#
+    return () => observer.disconnect();
   }, []);
 
   return (
     <nav className={styles.nav}>
       <div className={styles.inner}>
-          {/*<a className={styles.logo} href="/">*/}
-          {/*    <img*/}
-          {/*        src="/images/UltimaWhite.png"*/}
-          {/*        alt="Ultima"*/}
-          {/*        className={styles.logoImg}*/}
-          {/*    />*/}
-          {/*</a>*/}
-
         <ul className={styles.links}>
           {links.map((l) => (
             <li key={l.href}>
@@ -67,6 +57,7 @@ export default function Nav() {
           className={`${styles.hamburger} ${isOpen ? styles.open : ''}`}
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle navigation"
+          aria-expanded={isOpen}
         >
           <span /><span /><span />
         </button>

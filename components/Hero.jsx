@@ -9,9 +9,11 @@ export default function Hero() {
 
             {/* Background image */}
             <div className={styles.bgWrap}>
-                <img
+                <Image
                     src="/images/FullMeme.jpg"
                     alt="Ultima Band"
+                    fill
+                    priority
                     className={styles.bg}
                 />
                 <div className={styles.overlay} />
@@ -23,12 +25,15 @@ export default function Hero() {
 
             {/* Content */}
             <div className={styles.content}>
-                <div className={styles.label}>Djent · Prog Metalcore · Italy</div>
+                <div className={styles.label}>Djent &middot; Prog Metalcore &middot; Italy</div>
                 <h1 className={styles.title}>
-                    <img
+                    <Image
                         src="/images/UltimaWhite.png"
                         alt="Ultima"
-                        className={`${styles.logoGlitch}`}
+                        width={380}
+                        height={100}
+                        priority
+                        className={styles.logoGlitch}
                     />
                     <br />
                 </h1>
@@ -49,7 +54,7 @@ export default function Hero() {
                             songs.map((s) => (
                                 <span key={`${i}-${s}`}>
                 <span className={styles.tickerItem}>{s}</span>
-                <span className={styles.tickerSep}>✦</span>
+                <span className={styles.tickerSep}>&#10022;</span>
               </span>
                             ))
                     )}

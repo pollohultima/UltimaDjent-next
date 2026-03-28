@@ -5,15 +5,15 @@ export async function POST(request) {
     try {
         const { items } = await request.json();
 
-        console.log('Items received:', JSON.stringify(items, null, 2));
+        if (!items || !Array.isArray(items) || items.length === 0) {
+            return NextResponse.json({ error: 'No items provided' }, { status: 400 });
+        }
 
         const lineItems = items.map((item) => ({
             price: item.stripePriceId,
             quantity: item.quantity,
         }));
 
-        // Metadata goes on the session level — visible in Stripe dashboard
-        // and in the webhook payload when the order completes
         const orderMetadata = items.reduce((acc, item, i) => {
             acc[`item_${i + 1}`] = `${item.title} — Size: ${item.selectedSize || 'N/A'} x${item.quantity}`;
             return acc;
@@ -23,7 +23,7 @@ export async function POST(request) {
             payment_method_types: ['card'],
             line_items: lineItems,
             mode: 'payment',
-            metadata: orderMetadata,  // ← shows up in Stripe dashboard on each order
+            metadata: orderMetadata,
             success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/success`,
             cancel_url:  `${process.env.NEXT_PUBLIC_BASE_URL}/#shop`,
             shipping_address_collection: {
@@ -33,7 +33,9 @@ export async function POST(request) {
 
         return NextResponse.json({ url: session.url });
     } catch (error) {
-        console.error('Stripe error:', error.message);
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        return NextResponse.json(
+            { error: 'Unable to create checkout session. Please try again.' },
+            { status: 500 },
+        );
     }
 }
